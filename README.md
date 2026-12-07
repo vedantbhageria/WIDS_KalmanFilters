@@ -29,3 +29,27 @@ Read in this order:
    <https://www.geeksforgeeks.org/python/kalman-filter-in-python/>
 3. **[Original paper] R. E. Kalman (1960), _A New Approach to Linear Filtering and Prediction Problems_**, Transactions of the ASME, Journal of Basic Engineering 82(1): 35–45. _Optional:_ the historical source, more abstract than Welch & Bishop.  
    <https://www.cs.unc.edu/~welch/kalman/kalmanPaper.html> (DOI: `10.1115/1.3662552`)
+
+## Week 1 Pacing & Submission
+
+**Required for Week 1:**
+1. Complete `01_python_basics.ipynb`, `02_numpy_and_statistics.ipynb`, and `03_pandas.ipynb` (with all cells run and outputs visible).
+2. Watch the Kalman Filter motivation video and read `kalman_prerequisites.pdf` **Sections 1–7 and Section 10** (we will cover Sections 8–9, 11, and Welch & Bishop in Week 2).
+
+> **Already comfortable with Python, NumPy, and Pandas?** Feel free to skim `01`–`03` and jump straight into the **Pair Trading & Finance Motivation** section below. Otherwise, this reading stretches into Week 2.
+
+---
+
+## Pair Trading & Finance Motivation (Start late Week 1 / Week 2)
+
+Individual stock prices generally behave like random walks, they do not reliably revert to a fixed mean. However, two companies exposed to the same economic drivers (e.g., two banks or two IT firms) often share a long-term equilibrium. While each stock wanders on its own, their **spread** ($S_t = p_{A,t} - \beta p_{B,t}$) can be **stationary**—meaning it fluctuates around a stable mean. This property is called **cointegration**, and it is what makes pair trading work:
+
+- **When the spread is unusually high** (positive z-score): Stock A is overpriced relative to Stock B $\rightarrow$ short A, buy $\beta$ units of B.
+- **When the spread is unusually low** (negative z-score): Stock A is underpriced relative to Stock B $\rightarrow$ buy A, short $\beta$ units of B.
+- **When the spread reverts to its mean**: close both positions and pocket the convergence.
+
+Because you are simultaneously long one stock and short the other, broad market moves largely cancel out (**market neutrality**). The catch is that $\beta$ (the hedge ratio) drifts over time—which is where the **Kalman Filter** comes in.
+
+### Reading List
+1. **Pairs Trading Basics:** [What Is Pairs Trading? (Fidelity)](https://www.fidelity.com/learning-center/trading-investing/trading/pairs-trading) or [Pairs Trading Overview (CFI)](https://corporatefinanceinstitute.com/resources/capital_markets/pairs-trading/) — quick, intuitive introductions to market neutrality, spreads, and long/short legs.
+2. **Cointegration, Mean Reversion & Z-Scores:** [Pairs Trading: Complete Strategy Guide (Quantt)](https://www.quantt.co.uk/resources/pairs-trading-guide) — read the sections on *The Theory Behind Pairs Trading* and *How to Find Pairs* to see why cointegration beats simple correlation and how regime changes break pairs.
