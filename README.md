@@ -20,7 +20,7 @@ pip install numpy pandas matplotlib jupyter
 
 ## Kalman filter reading
 
-Before you start, go through **`kalman_prerequisites.pdf`**. It covers the background the papers assume: random vectors, covariance matrices, how covariance propagates through linear maps, matrix calculus, and a full derivation of the Kalman gain.
+As you read the material below, go through **`kalman_prerequisites.pdf`**. It'll help in covering some of the background the papers assume: random vectors, covariance matrices, how covariance propagates through linear maps, matrix calculus, and a full derivation of the Kalman gain. Watch this video to get a hang of the motivation behind kalman filters: <https://www.youtube.com/watch?v=mwn8xhgNpFY>
 
 Read in this order:
 
