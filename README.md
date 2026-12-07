@@ -8,7 +8,6 @@ In this project we will build all of this from the basics:
 
 - the mathematics behind Kalman filters
 - methods to find pairs of assets that genuinely move together
-- a simple backtester to test the strategy honestly
 - the Expectation–Maximisation algorithm, to learn the filter's parameters from data instead of tuning them by hand
 - if time permits, an extension to hedging one stock against several others
 
