@@ -53,3 +53,25 @@ Because you are simultaneously long one stock and short the other, broad market 
 ### Reading List
 1. **Pairs Trading Basics:** [What Is Pairs Trading? (Fidelity)](https://www.fidelity.com/learning-center/trading-investing/trading/pairs-trading) or [Pairs Trading Overview (CFI)](https://corporatefinanceinstitute.com/resources/capital_markets/pairs-trading/) — quick, intuitive introductions to market neutrality, spreads, and long/short legs.
 2. **Cointegration, Mean Reversion & Z-Scores:** [Pairs Trading: Complete Strategy Guide (Quantt)](https://www.quantt.co.uk/resources/pairs-trading-guide) — read the sections on *The Theory Behind Pairs Trading* and *How to Find Pairs* to see why cointegration beats simple correlation and how regime changes break pairs.
+
+---
+
+## Week 2: Cointegration & Finding Pairs
+
+Pair trading only works if the spread comes back. High correlation does not guarantee that: two stocks can move together day to day and still drift apart for good, and even unrelated random walks often look correlated. A **cointegration test** checks whether the spread itself is stationary, so we use it to decide which pairs are worth trading.
+
+### Reading List
+1. **Pairs Trading Slides:** [Pairs Trading (Daniel Palomar, HKUST)](https://palomar.home.ece.ust.hk/MAFS5310_lectures/slides_pairs_trading.pdf). Focus on slides 4–25; the Kalman filter part (slides 34–48) leads into Week 3.
+
+**The tests** (read in this order)
+
+2. **Dickey–Fuller / ADF:** is a single series a random walk? [Dickey–Fuller test (Wikipedia)](https://en.wikipedia.org/wiki/Dickey%E2%80%93Fuller_test) for the idea.
+3. **ADF and KPSS in Python:** [Stationarity and detrending (statsmodels)](https://www.statsmodels.org/stable/examples/notebooks/generated/stationarity_detrending_adf_kpss.html). KPSS flips the null hypothesis, so it is a useful cross-check on ADF.
+4. **Engle–Granger:** are two series cointegrated? [Cointegration: The Engle and Granger Approach (Warwick notes)](https://warwick.ac.uk/fac/soc/economics/staff/gboero/personal/hand2_cointeg.pdf). Focus on Sections 1–4, which also cover spurious regression.
+5. **Johansen** _(optional, for more than two assets)_: [Johansen Cointegration Test: Practical Guide (Quantt)](https://www.quantt.co.uk/resources/johansen-cointegration-test).
+
+**Worked examples**
+
+6. **Oil prices:** [Cointegration Testing (arch documentation)](https://arch.readthedocs.io/en/stable/unitroot/unitroot_cointegration_examples.html), using Engle–Granger.
+7. **Real stocks and ETFs:** [Cointegration Tests & Pairs Trading (notebook)](https://cocalc.com/github/packtpublishing/machine-learning-for-algorithmic-trading-second-edition/blob/master/09_time_series_models/05_cointegration_tests.ipynb), comparing Engle–Granger and Johansen.
+8. **Python function you will use:** [`coint` (statsmodels)](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.coint.html)
