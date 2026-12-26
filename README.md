@@ -56,12 +56,12 @@ Because you are simultaneously long one stock and short the other, broad market 
 
 ---
 
-## Week 2: Cointegration & Finding Pairs
+## Week 2/3: Cointegration & Finding Pairs
 
 Pair trading only works if the spread comes back. High correlation does not guarantee that: two stocks can move together day to day and still drift apart for good, and even unrelated random walks often look correlated. A **cointegration test** checks whether the spread itself is stationary, so we use it to decide which pairs are worth trading.
 
 ### Reading List
-1. **Pairs Trading Slides:** [Pairs Trading (Daniel Palomar, HKUST)](https://palomar.home.ece.ust.hk/MAFS5310_lectures/slides_pairs_trading.pdf). Focus on slides 4–25; the Kalman filter part (slides 34–48) leads into Week 3.
+1. **Pairs Trading Slides:** [Pairs Trading (Daniel Palomar, HKUST)](https://palomar.home.ece.ust.hk/MAFS5310_lectures/slides_pairs_trading.pdf). Focus on slides 4–25; the Kalman filter part (slides 34–48) is for later.
 
 **The tests** (read in this order)
 
